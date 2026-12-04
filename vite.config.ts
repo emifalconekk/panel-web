@@ -6,6 +6,7 @@ export default defineConfig({
   test: {
     environment: 'jsdom',
     globals: true,
+    css: { include: /tokens\.css/ },
     setupFiles: './src/pruebas.setup.ts',
   },
 })
