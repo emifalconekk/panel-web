@@ -5,3 +5,10 @@ node_modules/
 dist/
 coverage/
 .stryker-tmp/
+.vscode/*
+!.vscode/extensions.json
+.idea
+.DS_Store
+*.local
+*.log
+dist-ssr
