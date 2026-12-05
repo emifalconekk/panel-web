@@ -20,3 +20,8 @@ export function textoDePeorHora(hora: HoraDeClima): string {
 export function textoDeAjuste(ajuste: Ajuste): string {
   return `Ajuste aplicado: parte rápida a ${ajuste.ritmoAjustado}/km por el calor.`
 }
+
+export function horaDeGuardado(momento: Date): string {
+  const minutos = String(momento.getMinutes()).padStart(2, '0')
+  return `${momento.getHours()}:${minutos}`
+}
