@@ -43,3 +43,34 @@ main h1{font-size:32px;font-weight:700;letter-spacing:-.02em;margin:6px 4px 14px
 .tinta-cumplido{background:var(--okbg);color:var(--ok)}
 .tinta-parcial{background:var(--warnbg);color:var(--warn)}
 .tinta-salteado{background:var(--badbg);color:var(--bad)}
+
+.fecha{margin:-8px 4px 14px;color:var(--tx2)}
+
+.metricas{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:0;text-align:center}
+.metricas dd{margin:0;font-size:28px;font-weight:700;letter-spacing:-.02em}
+.metricas dt{font-size:13px;color:var(--tx2)}
+
+.veredicto{border-radius:16px;padding:12px 14px;margin-bottom:12px}
+.veredicto strong{font-size:17px}
+.veredicto p{margin:2px 0 0;color:var(--tx2)}
+.veredicto-go{background:var(--okbg)}
+.veredicto-ajuste{background:var(--warnbg)}
+.veredicto-sin_running{background:var(--accbg)}
+.veredicto-sin_datos{background:var(--badbg)}
+
+.sesion-titulo{margin:0;font-size:21px;font-weight:700}
+.sesion-detalle{margin:2px 0 8px;color:var(--tx2)}
+.aviso-ajuste{background:var(--warnbg);border-radius:16px;padding:10px 14px}
+.clima{margin:8px 0 0;font-weight:600}
+summary{color:var(--acc);cursor:pointer}
+
+.semana{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(7,1fr);gap:6px;text-align:center}
+.dia{display:inline-block;min-width:38px;padding:6px 0;border-radius:999px;font-size:13px;font-weight:700}
+.dia-running{background:var(--accbg);color:var(--acc)}
+.dia-gimnasio{background:var(--gymbg);color:var(--gym)}
+.dia-doble{background:linear-gradient(90deg,var(--accbg),var(--gymbg))}
+.estado{display:block;margin-top:4px;font-size:11px;font-weight:700}
+.estado-cumplida{color:var(--ok)}
+.estado-parcial{color:var(--warn)}
+.estado-salteada{color:var(--bad)}
+.estado-pendiente{color:var(--tx2)}
