@@ -1,4 +1,4 @@
-import { render, screen, within } from '@testing-library/react'
+import { fireEvent, render, screen, within } from '@testing-library/react'
 import { hoyDeCalidad } from './ejemploDeHoy'
 import type { Hoy } from './tipos'
 import VistaHoy from './VistaHoy'
@@ -73,5 +73,30 @@ describe('VistaHoy', () => {
     mostrar()
     const semana = within(screen.getByRole('region', { name: 'Esta semana' }))
     expect(semana.getByText('pendiente')).toBeInTheDocument()
+  })
+})
+
+describe('VistaHoy sin datos del reloj', () => {
+  const sinDatos: Partial<Hoy> = {
+    estado: {
+      sueno: null, hrv: null, hrvRango: null, bateria: null, readiness: null, pasos: null,
+    },
+    veredicto: { nivel: 'sin_datos', titulo: 'Sin datos de hoy', razon: 'Tu reloj todavía no sincronizó.' },
+  }
+
+  it('explica qué hacer en vez de mostrar guiones', () => {
+    render(<VistaHoy hoy={{ ...hoyDeCalidad, ...sinDatos }} onActualizar={() => {}} />)
+    const estado = within(screen.getByRole('region', { name: 'Cómo estás' }))
+    expect(estado.getByText(/Abrí Garmin Connect/)).toBeInTheDocument()
+    expect(estado.queryByText('Sueño')).not.toBeInTheDocument()
+  })
+
+  it('el botón Actualizar avisa que hay que volver a pedir los datos', () => {
+    const actualizar = vi.fn()
+    render(<VistaHoy hoy={{ ...hoyDeCalidad, ...sinDatos }} onActualizar={actualizar} />)
+
+    fireEvent.click(screen.getByRole('button', { name: 'Actualizar' }))
+
+    expect(actualizar).toHaveBeenCalledTimes(1)
   })
 })
