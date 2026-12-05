@@ -3,6 +3,8 @@ import { defineConfig } from 'vitest/config'
 
 export default defineConfig({
   plugins: [react()],
+  // La API no tiene CORS: en desarrollo el navegador le habla a Vite y Vite reenvía.
+  server: { proxy: { '/hoy': 'http://localhost:8000' } },
   test: {
     environment: 'jsdom',
     globals: true,
