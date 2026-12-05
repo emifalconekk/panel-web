@@ -2,19 +2,39 @@ import TarjetaVidrio from '../componentes/TarjetaVidrio'
 import { fechaLarga, textoDeAjuste, textoDePeorHora } from './formato'
 import type { Estado, Hoy } from './tipos'
 
-type Props = { hoy: Hoy }
+type Props = { hoy: Hoy; onActualizar?: () => void }
 
-export default function VistaHoy({ hoy }: Props) {
+export default function VistaHoy({ hoy, onActualizar }: Props) {
   return (
     <>
       <h1>Hoy</h1>
       <p className="fecha">{fechaLarga(hoy.fecha)}</p>
-      <ComoEstas estado={hoy.estado} />
+      {hoy.veredicto.nivel === 'sin_datos' ? (
+        <SinSincronizar onActualizar={onActualizar} />
+      ) : (
+        <ComoEstas estado={hoy.estado} />
+      )}
       <Veredicto veredicto={hoy.veredicto} />
       {hoy.sesion && <Running sesion={hoy.sesion} clima={hoy.clima} />}
       {hoy.gimnasio && <Gimnasio gimnasio={hoy.gimnasio} />}
       <Semana semana={hoy.semana} />
     </>
+  )
+}
+
+function SinSincronizar({ onActualizar }: { onActualizar?: () => void }) {
+  return (
+    <TarjetaVidrio titulo="Cómo estás">
+      <p>
+        Todavía no llegaron los datos de esta noche. Abrí Garmin Connect para sincronizar el reloj
+        y volvé.
+      </p>
+      {onActualizar && (
+        <button type="button" className="boton" onClick={onActualizar}>
+          Actualizar
+        </button>
+      )}
+    </TarjetaVidrio>
   )
 }
 

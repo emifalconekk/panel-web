@@ -1,5 +1,6 @@
-import { render, screen } from '@testing-library/react'
+import { fireEvent, render, screen } from '@testing-library/react'
 import { hoyDeCalidad } from './ejemploDeHoy'
+import { guardarHoy } from './guardado'
 import PantallaHoy from './PantallaHoy'
 
 function simularNavegador(geolocation: Partial<Geolocation>, fetchSimulado: typeof fetch) {
@@ -9,6 +10,8 @@ function simularNavegador(geolocation: Partial<Geolocation>, fetchSimulado: type
 
 const respuestaDeHoy = () =>
   Promise.resolve({ ok: true, status: 200, json: async () => hoyDeCalidad } as Response)
+
+beforeEach(() => localStorage.clear())
 
 afterEach(() => {
   vi.unstubAllGlobals()
@@ -52,5 +55,43 @@ describe('PantallaHoy', () => {
     render(<PantallaHoy />)
 
     expect(screen.getByText('Cargando…')).toBeInTheDocument()
+  })
+})
+
+describe('PantallaHoy sin conexión', () => {
+  const sinPermiso = {
+    getCurrentPosition: (_aceptar, rechazar) => rechazar?.({} as GeolocationPositionError),
+  } satisfies Partial<Geolocation>
+  const redCaida = () => Promise.reject(new TypeError('Failed to fetch'))
+
+  it('avisa y muestra lo guardado con la hora en que se guardó', async () => {
+    guardarHoy(hoyDeCalidad, new Date('2026-12-02T07:12:00'))
+    simularNavegador(sinPermiso, redCaida)
+
+    render(<PantallaHoy />)
+
+    expect(
+      await screen.findByText('Sin conexión · mostrando lo guardado a las 7:12.'),
+    ).toBeInTheDocument()
+    expect(screen.getByText('Series 6×800 m')).toBeInTheDocument()
+  })
+
+  it('sin nada guardado ofrece reintentar y se recupera cuando vuelve la conexión', async () => {
+    const pedir = vi.fn().mockImplementationOnce(redCaida).mockImplementation(respuestaDeHoy)
+    simularNavegador(sinPermiso, pedir)
+
+    render(<PantallaHoy />)
+    fireEvent.click(await screen.findByRole('button', { name: 'Reintentar' }))
+
+    expect(await screen.findByText('Series 6×800 m')).toBeInTheDocument()
+    expect(pedir).toHaveBeenCalledTimes(2)
+  })
+
+  it('explica que no se pudo cargar cuando no hay nada guardado', async () => {
+    simularNavegador(sinPermiso, redCaida)
+
+    render(<PantallaHoy />)
+
+    expect(await screen.findByText('No se pudo cargar Hoy.')).toBeInTheDocument()
   })
 })
