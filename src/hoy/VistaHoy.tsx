@@ -40,22 +40,39 @@ function SinSincronizar({ onActualizar }: { onActualizar?: () => void }) {
 
 function ComoEstas({ estado }: { estado: Estado }) {
   const datos = [
-    ['Sueño', estado.sueno?.puntaje],
-    ['HRV', estado.hrv],
-    ['Batería', estado.bateria],
-    ['Readiness', estado.readiness],
+    ['Sueño', estado.sueno?.puntaje, 100],
+    ['HRV', estado.hrv, estado.hrvRango?.[1] ?? 100],
+    ['Batería', estado.bateria, 100],
+    ['Readiness', estado.readiness, 100],
   ] as const
   return (
     <TarjetaVidrio titulo="Cómo estás">
       <dl className="metricas">
-        {datos.map(([nombre, valor]) => (
+        {datos.map(([nombre, valor, maximo]) => (
           <div key={nombre}>
             <dd>{valor ?? '—'}</dd>
             <dt>{nombre}</dt>
+            {valor != null && <Barra nombre={nombre} valor={valor} maximo={maximo} />}
           </div>
         ))}
       </dl>
     </TarjetaVidrio>
+  )
+}
+
+function Barra({ nombre, valor, maximo }: { nombre: string; valor: number; maximo: number }) {
+  const porcentaje = Math.min(100, (valor / maximo) * 100)
+  return (
+    <div
+      role="meter"
+      aria-label={nombre}
+      aria-valuemin={0}
+      aria-valuemax={maximo}
+      aria-valuenow={valor}
+      className="barra"
+    >
+      <i style={{ width: `${porcentaje}%` }} />
+    </div>
   )
 }
 

@@ -100,3 +100,25 @@ describe('VistaHoy sin datos del reloj', () => {
     expect(actualizar).toHaveBeenCalledTimes(1)
   })
 })
+
+describe('VistaHoy barras de métricas', () => {
+  beforeEach(() => {
+    render(<VistaHoy hoy={hoyDeCalidad} />)
+  })
+
+  it('Sueño, Batería y Readiness se miden sobre 100', () => {
+    const barra = screen.getByRole('meter', { name: 'Sueño' })
+    expect(barra).toHaveAttribute('aria-valuenow', '81')
+    expect(barra).toHaveAttribute('aria-valuemax', '100')
+  })
+
+  it('la HRV se mide contra el techo de su rango normal', () => {
+    const barra = screen.getByRole('meter', { name: 'HRV' })
+    expect(barra).toHaveAttribute('aria-valuenow', '58')
+    expect(barra).toHaveAttribute('aria-valuemax', '70')
+  })
+
+  it('no dibuja barra donde falta el dato', () => {
+    expect(screen.queryByRole('meter', { name: 'Readiness' })).not.toBeInTheDocument()
+  })
+})
