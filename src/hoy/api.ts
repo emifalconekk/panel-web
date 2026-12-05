@@ -1,14 +1,10 @@
+import { pedirJson } from '../pedirJson'
 import type { Hoy } from './tipos'
 
 export type Ubicacion = { latitud: number; longitud: number }
 
-export async function obtenerHoy(
-  ubicacion: Ubicacion | null,
-  pedir: typeof fetch = fetch,
-): Promise<Hoy> {
-  const respuesta = await pedir(rutaDeHoy(ubicacion))
-  if (!respuesta.ok) throw new Error(`La API respondió ${respuesta.status}`)
-  return respuesta.json()
+export function obtenerHoy(ubicacion: Ubicacion | null, pedir: typeof fetch = fetch): Promise<Hoy> {
+  return pedirJson(pedir, rutaDeHoy(ubicacion))
 }
 
 function rutaDeHoy(ubicacion: Ubicacion | null): string {
