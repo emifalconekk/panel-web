@@ -31,7 +31,7 @@ body{background:#eef1f7}
 @media (prefers-color-scheme:dark){.fondo i{opacity:.22}}
 
 .vidrio{background:var(--glass);-webkit-backdrop-filter:blur(28px) saturate(180%);backdrop-filter:blur(28px) saturate(180%);border:1px solid var(--edge);box-shadow:inset 0 1px 0 var(--edge),var(--shadow);border-radius:var(--r);padding:16px;margin-bottom:12px}
-.vidrio h2{margin:0 0 10px;font-size:21px;font-weight:700;letter-spacing:-.01em}
+.vidrio h2{margin:0 0 10px;font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--tx2)}
 
 main{max-width:1060px;margin:0 auto;padding:calc(env(safe-area-inset-top) + 12px) 14px 32px}
 main h1{font-size:32px;font-weight:700;letter-spacing:-.02em;margin:6px 4px 14px}
@@ -95,7 +95,7 @@ main{padding-bottom:110px}
 .lista-de-chats span{color:var(--tx2)}
 
 .sesion-de-chat header{display:flex;gap:12px;align-items:center;margin-bottom:12px}
-.sesion-de-chat h2{margin:0;font-size:19px}
+.sesion-de-chat h2{margin:0;font-size:19px;letter-spacing:-.01em;text-transform:none;color:var(--tx)}
 .sesion-de-chat header p{margin:0;color:var(--tx2)}
 .aviso-consulta{background:var(--accbg);color:var(--acc);font-weight:600;border-radius:16px;padding:10px 14px}
 .mensajes{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:10px}
@@ -107,3 +107,6 @@ main{padding-bottom:110px}
 .aviso-ia p{margin:0 0 8px}
 .redactar{display:flex;gap:8px;margin-top:14px}
 .redactar input{flex:1;font:inherit;color:var(--tx);background:var(--glass2);border:1px solid var(--edge2);border-radius:999px;padding:10px 16px}
+
+.barra{height:4px;border-radius:2px;background:var(--edge2);margin:6px 8px 0;overflow:hidden}
+.barra i{display:block;height:100%;background:var(--okf)}
