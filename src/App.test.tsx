@@ -1,9 +1,14 @@
 import { render, screen } from '@testing-library/react'
 import App from './App'
 
+afterEach(() => vi.unstubAllGlobals())
+
 describe('App', () => {
-  it('muestra el título "Entrenamiento"', () => {
+  it('muestra la pantalla Hoy', () => {
+    vi.stubGlobal('fetch', () => new Promise(() => {}))
+
     render(<App />)
-    expect(screen.getByRole('heading', { name: 'Entrenamiento' })).toBeInTheDocument()
+
+    expect(screen.getByText('Cargando…')).toBeInTheDocument()
   })
 })
