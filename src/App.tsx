@@ -1,5 +1,4 @@
-import PaletaDeTintas from './componentes/PaletaDeTintas'
-import TarjetaVidrio from './componentes/TarjetaVidrio'
+import PantallaHoy from './hoy/PantallaHoy'
 
 export default function App() {
   return (
@@ -10,10 +9,7 @@ export default function App() {
         <i />
       </div>
       <main>
-        <h1>Entrenamiento</h1>
-        <TarjetaVidrio titulo="Colores con significado">
-          <PaletaDeTintas />
-        </TarjetaVidrio>
+        <PantallaHoy />
       </main>
     </>
   )
