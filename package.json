@@ -10,6 +10,7 @@
     "knip": "knip",
     "test": "vitest run",
     "preview": "vite preview",
+    "celular": "npm run build && vite preview --port 4173 --strictPort",
     "check": "npm run lint && npm run knip && npm run test && npm run build"
   },
   "dependencies": {
