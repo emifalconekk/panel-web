@@ -31,6 +31,19 @@ describe('useHoy', () => {
     expect(result.current.hoy).toEqual(hoyDeCalidad)
   })
 
+  it('muestra los datos aunque el celular no tenga lugar para guardarlos', async () => {
+    vi.stubGlobal('fetch', respuestaCorrecta)
+    const sinLugar = vi.spyOn(Storage.prototype, 'setItem').mockImplementation(() => {
+      throw new DOMException('sin lugar', 'QuotaExceededError')
+    })
+
+    const { result } = renderHook(() => useHoy())
+
+    await waitFor(() => expect(result.current.estado).not.toBe('cargando'))
+    sinLugar.mockRestore()
+    expect(result.current.estado).toBe('listo')
+  })
+
   it('guarda los datos para cuando no haya conexión', async () => {
     vi.stubGlobal('fetch', respuestaCorrecta)
 
