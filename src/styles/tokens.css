@@ -36,13 +36,8 @@ body{background:#eef1f7}
 main{max-width:1060px;margin:0 auto;padding:calc(env(safe-area-inset-top) + 12px) 14px 32px}
 main h1{font-size:32px;font-weight:700;letter-spacing:-.02em;margin:6px 4px 14px}
 
-.tintas{list-style:none;margin:0;padding:0;display:flex;gap:8px;flex-wrap:wrap}
 .tinta{font-size:12px;font-weight:700;padding:3px 9px;border-radius:999px}
-.tinta-running{background:var(--accbg);color:var(--acc)}
-.tinta-gimnasio{background:var(--gymbg);color:var(--gym)}
 .tinta-cumplido{background:var(--okbg);color:var(--ok)}
-.tinta-parcial{background:var(--warnbg);color:var(--warn)}
-.tinta-salteado{background:var(--badbg);color:var(--bad)}
 
 .fecha{margin:-8px 4px 14px;color:var(--tx2)}
 
